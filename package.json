@@ -1,0 +1,17 @@
+{
+  "name": "regasoft-viewer",
+  "version": "1.0.0",
+  "description": "Caching viewer for regasoft-scraper HTML output. Polls the scraper API every 5 minutes and serves cached HTML per regattaindex.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

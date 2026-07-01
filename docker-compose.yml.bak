@@ -1,0 +1,28 @@
+services:
+  regasoft-viewer:
+    build: .
+    image: regasoft-viewer:latest
+    restart: unless-stopped
+    ports:
+      - "1031:8080"
+    environment:
+      # Scraper runner API base URL.
+      API_BASE: "http://192.168.1.208:10090"
+      SCRIPT: "regasoft-scraper/regasoft-scraper.py"
+      SCRIPT_TIMEOUT: "120"
+      # Static scraper args.
+      FILTER: "Baden"
+      FORMAT: "html"
+      TEMPLATE: "iframe"
+      USE_ALIAS: "true"
+      # Indexes tracked/refreshed from boot (comma-separated).
+      INITIAL_INDEXES: "127"
+      # Refresh cadence in ms (5 minutes).
+      REFRESH_INTERVAL_MS: "300000"
+      PORT: "8080"
+      CACHE_DIR: "/data/cache"
+    volumes:
+      - regasoft-cache:/data
+
+volumes:
+  regasoft-cache:

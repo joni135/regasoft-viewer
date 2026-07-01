@@ -1,0 +1,17 @@
+services:
+  regasoft-viewer:
+    build: .
+    image: regasoft-viewer:latest
+    container_name: regasoft-viewer
+    restart: unless-stopped
+    ports:
+      - "1031:8080"
+    volumes:
+      - ./data:/data
+    networks:
+      - caddy_net
+      - default
+
+networks:
+  caddy_net:
+    external: true
