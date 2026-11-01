@@ -61,6 +61,14 @@ docker compose up --build -d
 
 Das Cache-Verzeichnis wird über das Bind-Mount `./data:/data` persistiert.
 
+Der Build installiert die Abhängigkeiten per `npm ci` und braucht daher eine
+eingecheckte `package-lock.json`. Nach Änderungen an `package.json` den
+Lockfile neu erzeugen (ohne lokales Node, direkt über das Image):
+
+```bash
+docker run --rm -v "$PWD":/app -w /app node:26-alpine npm install --package-lock-only
+```
+
 ## Lokal starten
 
 ```bash

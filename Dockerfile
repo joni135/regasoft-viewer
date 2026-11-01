@@ -1,24 +1,25 @@
 # syntax=docker/dockerfile:1
-FROM node:20-alpine
+FROM node:26-alpine
 
 ENV NODE_ENV=production
 WORKDIR /app
 
-# Install dependencies first for better layer caching.
-COPY package.json ./
-RUN npm install --omit=dev
+# Abhängigkeiten zuerst installieren (besseres Layer-Caching). `npm ci` nutzt
+# exakt die Versionen aus package-lock.json – reproduzierbare Builds.
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
-# Application source.
+# Anwendungs-Quellcode und statische Assets.
 COPY src ./src
 COPY public ./public
 
-# Cache lives in /data (configured in src/config.js); declared as a volume so
-# data survives container restarts.
+# Der Cache liegt unter /data (konfiguriert in src/config.js); als Volume
+# deklariert, damit die Daten Container-Neustarts überleben.
 VOLUME ["/data"]
 
 EXPOSE 8080
 
-# Run as the unprivileged node user; ensure /data is writable.
+# Als unprivilegierter node-User laufen; /data muss beschreibbar sein.
 RUN mkdir -p /data/cache && chown -R node:node /data
 USER node
 

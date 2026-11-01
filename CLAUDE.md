@@ -13,7 +13,10 @@ aktiv (kein initiales Laden) und danach periodisch aktualisiert.
 
 ## Stack & Ausführen
 
-- Node **>= 20**, ESM (`"type": "module"`), einzige Laufzeit-Dependency: `express@4`.
+- Node **>= 26** (Image `node:26-alpine`), ESM (`"type": "module"`), einzige Laufzeit-Dependency: `express@5`.
+- Abhängigkeiten sind über `package-lock.json` fixiert (eingecheckt); das
+  Dockerfile installiert mit `npm ci`. Nach Änderungen an `package.json` den
+  Lockfile neu erzeugen (siehe README, Abschnitt Docker).
 - Kein Build-Step, kein Test-Runner, kein Linter im Repo.
 - `npm start` → `node src/index.js` · `npm run dev` → `node --watch`.
 - Läuft produktiv im Container (`docker compose up --build -d`, Port 1031→8080),
